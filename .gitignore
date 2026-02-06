@@ -1,0 +1,10 @@
+# build artifacts
+bin/
+*.o
+*.out
+
+# macOS
+.DS_Store
+
+# simulation outputs
+results/

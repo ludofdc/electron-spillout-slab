@@ -1,0 +1,49 @@
+# =========================================
+# INPUT KOHN-SHAM DFT
+# =========================================
+
+# ===== GEOMETRIA =====
+L_tot 30.0          # Lunghezza totale dominio [a0]
+L_core 20.0         # Lunghezza jellium positivo [a0]
+V0 0.0              
+
+# ===== FISICA =====
+K_coul 1.0          # Fattore Coulomb (1 = on, 0 = off)
+exc 1.0             # Fattore xc (1 = on, 0 = off)
+sigma_target 0.1    # Densità superficiale [a0^-2] (per main_ks)
+E 0.01              # Campo elettrico [Ha/a0] - 0 per simmetria nel sweep deltaL
+
+# ===== SWEEP CAMPO E (main_sweep_E) =====
+E_min 0.0           
+E_max 0.1          
+dE 0.01           
+
+# ===== SWEEP DELTA_L (KS_sweep_deltaL) =====
+# L_core fisso, si varia L_tot = L_core + delta_L
+delta_L_min 25.0       # Spazio vuoto minimo [a0]
+delta_L_max 30.0       # Spazio vuoto massimo [a0]
+d_delta_L 1.0          # Step [a0]
+
+# ===== SWEEP SIGMA (main_sweep_sigma) =====
+sigma_min 0.0     
+sigma_max 0.02     
+d_sigma 0.0001      
+
+# ===== GRIGLIA =====
+Nz 500              # Punti griglia
+eps 1e-15           # Epsilon numerico
+
+# ===== CONVERGENZA SCF =====
+max_iter 50000      # Max iterazioni SCF
+tol_scf 1e-10       # Tolleranza errore SCF
+alpha 0.01          # Mixing parameter
+
+# ===== BISEZIONE MU =====
+mu_min -5.0         # Estremo inferiore [Ha]
+mu_max 1.0          # Estremo superiore [Ha]
+iter_max_mu 100     # Max iterazioni bisezione
+tol_mu 1e-6         # Tolleranza bisezione
+
+# ===== ALTRO =====
+tol_sigma 1e-6      # Tolleranza su sigma
+tol_spill 0.001     # Soglia spillout

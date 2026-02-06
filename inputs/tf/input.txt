@@ -1,0 +1,37 @@
+# ===== GEOMETRIA =====
+L_tot 30.0
+L_core 20.0
+V0 0.0
+
+# ===== FISICA =====
+K_coul 1.0
+exc 1.0
+sigma_target 0.1
+E 0.0001
+
+# ===== PARAMETRI E ===== 
+E_min 0.0
+E_max 0.005
+dE 1e-5
+tol_spill 1e-10
+
+# ===== PARAMETRI σ ===== 
+sigma_min 0.0
+sigma_max 0.5
+d_sigma 0.01
+
+# ===== CONVERGENZA μ =====
+mu_min -0.1
+mu_max 0.3
+iter_max_mu 30
+tol_sigma 1e-6
+
+# ===== CONVERGENZA SCF =====
+max_iter 100000
+tol_scf 1e-12
+alpha 0.01
+alpha2 0.01
+
+# ===== GRIGLIA =====
+Nz 500
+eps 1e-15     // epsilon per smussare bordi core nella mesh
