@@ -59,14 +59,12 @@ void diagonalizza_tridiagonale(std::vector<double>& diag,
 // CALCOLO DENSITÀ E ENERGIA DI FERMI
 // ============================================================
 
-// Energia di Fermi tramite bisezione (eq. 4.26 Galletti)
-// sigma = (1/pi) * sum_alpha' (mu - eps_alpha)
+// Calcolo diretto di mu usando la formula (123) della tesi:
+//  mu = (1/n_lev) * (pi * sigma + sum_alpha' eps_alpha)
 double calcola_energia_fermi(const std::vector<double>& autovalori,
-                              double sigma_target,
-                              double mu_min, double mu_max,
-                              double tol_mu, int max_iter);
+                              double sigma_target);
 
-// Densità elettronica (eq. 4.32 Galletti)
+// Densità elettronica 
 // n(z) = (1/pi) * sum_alpha' (mu - eps_alpha) * |psi_alpha(z)|^2
 void calcola_densita(const std::vector<double>& autovalori,
                       const std::vector<double>& autovettori,

@@ -17,7 +17,7 @@ KS_DIR  := src/ks
 TF_COMMON_SOURCES := $(TF_DIR)/funzioni.cpp $(TF_DIR)/parametri.cpp
 TF_COMMON_OBJECTS := $(TF_COMMON_SOURCES:.cpp=.o)
 TF_HEADERS        := $(TF_DIR)/funzioni.hpp $(TF_DIR)/parametri.hpp
-TF_PROGRAMS       := TF TF_sweep_sigma TF_sweep_E
+TF_PROGRAMS       := TF TF_sweep_sigma
 TF_BINS           := $(addprefix $(BIN_DIR)/,$(TF_PROGRAMS))
 
 KS_COMMON_SOURCES := $(KS_DIR)/funzioni_ks.cpp $(KS_DIR)/parametri.cpp
@@ -27,7 +27,7 @@ KS_PROGRAMS       := KS KS_sweep_sigma KS_sweep_E KS_sweep_deltaL
 KS_BINS           := $(addprefix $(BIN_DIR)/,$(KS_PROGRAMS))
 
 .PHONY: all tf ks clean cleanall help \
-        run_TF run_TF_sweep_sigma run_TF_sweep_E \
+        run_TF run_TF_sweep_sigma \
         run_KS run_KS_sweep_sigma run_KS_sweep_E run_KS_sweep_deltaL
 
 all: $(BIN_DIR) tf ks
@@ -53,10 +53,6 @@ $(BIN_DIR)/TF_sweep_sigma: $(TF_DIR)/TF_sweep_sigma.cpp $(TF_COMMON_OBJECTS) $(T
 	$(CXX) $(CXXFLAGS) -o $@ $(TF_DIR)/TF_sweep_sigma.cpp $(TF_COMMON_OBJECTS) $(LDFLAGS)
 	@echo "✓ Compilato: $@"
 
-$(BIN_DIR)/TF_sweep_E: $(TF_DIR)/TF_sweep_E.cpp $(TF_COMMON_OBJECTS) $(TF_HEADERS) | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS) -o $@ $(TF_DIR)/TF_sweep_E.cpp $(TF_COMMON_OBJECTS) $(LDFLAGS)
-	@echo "✓ Compilato: $@"
-
 $(BIN_DIR)/KS: $(KS_DIR)/KS.cpp $(KS_COMMON_OBJECTS) $(KS_HEADERS) | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) -o $@ $(KS_DIR)/KS.cpp $(KS_COMMON_OBJECTS) $(LDFLAGS) $(KS_LDLIBS)
 	@echo "✓ Compilato: $@"
@@ -78,9 +74,6 @@ run_TF: $(BIN_DIR)/TF
 
 run_TF_sweep_sigma: $(BIN_DIR)/TF_sweep_sigma
 	./$(BIN_DIR)/TF_sweep_sigma
-
-run_TF_sweep_E: $(BIN_DIR)/TF_sweep_E
-	./$(BIN_DIR)/TF_sweep_E
 
 run_KS: $(BIN_DIR)/KS
 	./$(BIN_DIR)/KS
@@ -113,7 +106,6 @@ help:
 	@echo "Run:"
 	@echo "  make run_TF"
 	@echo "  make run_TF_sweep_sigma"
-	@echo "  make run_TF_sweep_E"
 	@echo "  make run_KS"
 	@echo "  make run_KS_sweep_sigma"
 	@echo "  make run_KS_sweep_E"

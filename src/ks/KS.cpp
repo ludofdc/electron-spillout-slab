@@ -131,10 +131,7 @@ int main() {
         diagonalizza_tridiagonale(H_diag, H_offdiag, autovalori, autovettori, N_interni);
         
         // 6. Calcola energia di Fermi per avere sigma_target
-        mu = calcola_energia_fermi(autovalori, par.sigma_target,
-                                    autovalori[0] - 1.0,              // mu_min sotto il primo livello
-                                    autovalori[N_interni - 1] + 1.0,  // mu_max sopra l'ultimo
-                                    par.tol_mu, par.iter_max_mu);
+        mu = calcola_energia_fermi(autovalori, par.sigma_target);
         
         // 7. Calcola nuova densità
         calcola_densita(autovalori, autovettori, mu, par.Nz, dz, n_new);
@@ -144,19 +141,6 @@ int main() {
         
         // 9. Mixing
         applica_mixing(n, n_new, par.alpha);
-        
-        /*
-        // Debug ogni 100 iterazioni
-        if (iter % 100 == 0 || iter < 10) {
-            double sigma_calc = integrale_trapezi(pesi, n);
-            int n_bande = conta_bande_occupate(autovalori, mu);
-            cout << "iter " << setw(4) << iter 
-                 << " | err = " << scientific << setprecision(3) << err_scf
-                 << " | mu = " << fixed << setprecision(4) << mu
-                 << " | sigma = " << setprecision(4) << sigma_calc
-                 << " | bande = " << n_bande << endl;
-        }
-        */
         
         // 10. Verifica convergenza
         if (iter > 5 && err_scf < par.tol_scf) {
@@ -191,6 +175,13 @@ int main() {
         cout << endl;
     }
     
+    // Spillout
+    double spillout_left, spillout_right;
+    double spillout_tot = calcola_spillout_fraction(mesh, pesi, n, z_start, z_end,
+                                                         &spillout_left, &spillout_right);
+
+    cout << "\nSpillout = " << spillout_tot << " %\n";
+
     // Energie
     double E_kin = calcola_energia_cinetica(autovalori, autovettori, mesh, mu, par.Nz);
     double E_coul = calcola_energia_coulomb(mesh, pesi, n, n_bg, V_coul);
@@ -215,6 +206,8 @@ int main() {
     out << "# E = " << par.E << " Ha/a0\n";
     out << "# mu = " << mu << " Ha\n";
     out << "# E_tot = " << E_tot << " Ha/a0^2\n";
+    out << "# E_kin = " << E_kin << " Ha/a0^2\n";
+    out << "# Spillout tot = " << spillout_tot << " %\n";
     out << "# Colonne: z  n(z)  n_bg(z)  V_ext(z)  V_coul(z)  V_xc(z)  V_eff(z)\n";
     
     for (int i = 0; i < par.Nz; ++i) {

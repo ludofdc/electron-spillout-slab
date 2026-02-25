@@ -93,7 +93,7 @@ double eps_xc(double n_val) {
     const double beta1_PZ = 1.0529;
     const double beta2_PZ = 0.3334;
     const double A_PZ = 0.0311;       // E_Ha
-    const double B_PZ = -0.0475;       // E_Ha  
+    const double B_PZ = -0.0475;      // E_Ha  
     const double C_PZ = 0.002;        // E_Ha
     const double D_PZ = -0.0116;      // E_Ha
     
@@ -270,52 +270,31 @@ void diagonalizza_tridiagonale(std::vector<double>& diag,
 }
 
 double calcola_energia_fermi(const std::vector<double>& autovalori,
-                              double sigma_target,
-                              double mu_min, double mu_max,
-                              double tol_mu, int max_iter) {
+                              double sigma_target) {
     // Calcolo diretto di mu usando la formula (123) della tesi:
-    // In unità atomiche hbar^2/m_e = 1, quindi:
     //  mu = (1/n_lev) * (pi * sigma + sum_alpha' eps_alpha)
     //
-    // dove n_lev è il numero di livelli occupati (con eps_alpha < mu)
-    // e la somma sum_alpha' è su tutti i livelli occupati.
-    //
-    // Siccome per sapere quali livelli sono occupati serve mu, usiamo
-    // un approccio iterativo: iniziamo assumendo un certo numero di livelli
-    // e iteriamo fino a convergenza.
+    // dove n_lev è il numero di livelli occupati (con eps_alpha < mu).
+    // Proviamo con un numero crescente di livelli occupati
+    // finché la formula dà un mu consistente.
     
     int N = autovalori.size();
     
-    // Gli autovalori sono ordinati in modo crescente.
-    // Partiamo con una stima iniziale: assumiamo che tutti i livelli
-    // sotto mu_max siano potenzialmente occupati.
-    
-    // Proviamo con un numero crescente di livelli occupati
-    // finché la formula dà un mu consistente
-    
     for (int n_lev = 1; n_lev <= N; ++n_lev) {
-        // Somma degli autovalori dei primi n_lev livelli
         double sum_eps = 0.0;
         for (int alpha = 0; alpha < n_lev; ++alpha) {
             sum_eps += autovalori[alpha];
         }
         
-        // Formula (123):
         double mu = (M_PI * sigma_target + sum_eps) / n_lev;
         
-        // Verifica consistenza: mu deve essere tale che: 
-        // - tutti i livelli alpha < n_lev abbiano eps_alpha < mu
-        // - il livello n_lev ha eps_n_lev >= mu
-        // ergo per μ deve valere ε_{n_lev -1} < μ <= ε_{n_lev}
-        
+        // Verifica consistenza: eps_{n_lev-1} < mu <= eps_{n_lev}
         bool consistente = true;
         
-        // Il livello n_lev-1 deve essere sotto mu
         if (autovalori[n_lev - 1] >= mu) {
             consistente = false;
         }
         
-        // Il livello n_lev (se esiste) deve essere sopra o uguale a mu
         if (n_lev < N && autovalori[n_lev] < mu) {
             consistente = false;
         }
@@ -325,8 +304,7 @@ double calcola_energia_fermi(const std::vector<double>& autovalori,
         }
     }
     
-    // Se arriviamo qui, tutti i livelli sono occupati
-    // Questo non dovrebbe succedere per sistemi fisici sensati
+    // Fallback: tutti i livelli occupati
     double sum_eps = 0.0;
     for (int alpha = 0; alpha < N; ++alpha) {
         sum_eps += autovalori[alpha];

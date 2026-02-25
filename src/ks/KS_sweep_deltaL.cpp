@@ -87,8 +87,7 @@ int main() {
             costruisci_hamiltoniana_KS(T_diag, T_offdiag, V_eff, H_diag, H_offdiag);
             diagonalizza_tridiagonale(H_diag, H_offdiag, autovalori, autovettori, N_int);
             
-            double mu = calcola_energia_fermi(autovalori, par.sigma_target,
-                            autovalori[0] - 1.0, autovalori[N_int-1] + 1.0, par.tol_mu, par.iter_max_mu);
+            double mu = calcola_energia_fermi(autovalori, par.sigma_target);
             calcola_densita(autovalori, autovettori, mu, Nz, dz_eff, n_new);
             
             double err = calcola_errore_scf(pesi, n_new, n);

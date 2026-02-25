@@ -92,7 +92,6 @@ int main() {
         double z = mesh[i];
         if (z >= z_start && z <= z_end) {
             n_bg[i] = n_bar;
-            //cout << " z = " << z << " n_bg[z] = " << n_bg[i] << "\n";
         }
     }
 
@@ -113,12 +112,7 @@ int main() {
         // Reinizializza n al valore target per l'inizio di ogni ciclo mu
         for (int i = 0; i < par.Nz; ++i) {
             double z = mesh[i];
-            if (z >= z_start && z <= z_end) {
-                n[i] = n_bar;
-                //cout << " z = " << z << " n_bg[z] = " << n_bg[i] << "\n";
-            } else {
-                n[i] = 0.0;
-            }
+            n[i] = exp(-z*z);
         }
         
         double mu_try = 0.5 * (mu_min + mu_max);  // mu di prova con media
@@ -200,13 +194,6 @@ int main() {
         cout << "[iter_mu " << iter_mu << "] mu = " << mu_try 
              << ", sigma = " << sigma 
              << ", diff = " << delta << endl;
-
-        /*
-        if (std::fabs(delta) < par.tol_sigma*2) {
-            cout << "\n CONVERGENZA QUASI RAGGIUNTA, CAMBIO ALPHA\n\n";
-            par.alpha = par.alpha2;
-        }
-        */
 
         if (std::fabs(delta) < par.tol_sigma) {
             cout << "\n CONVERGENZA RAGGIUNTA!\n\n";

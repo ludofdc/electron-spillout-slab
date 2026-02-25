@@ -143,10 +143,7 @@ int main() {
             costruisci_hamiltoniana_KS(T_diag, T_offdiag, V_eff, H_diag, H_offdiag);
             diagonalizza_tridiagonale(H_diag, H_offdiag, autovalori, autovettori, N_interni);
             
-            mu = calcola_energia_fermi(autovalori, par.sigma_target,
-                                        autovalori[0] - 1.0,
-                                        autovalori[N_interni - 1] + 1.0,
-                                        par.tol_mu, par.iter_max_mu);
+            mu = calcola_energia_fermi(autovalori, par.sigma_target);
             
             calcola_densita(autovalori, autovettori, mu, par.Nz, dz, n_new);
             err_scf = calcola_errore_scf(pesi, n_new, n);
@@ -172,7 +169,8 @@ int main() {
         // Output
         out << fixed << setprecision(6) << E_field << "  "
             << scientific << setprecision(6) << spillout_tot << "  "
-            << spillout_left << "  " << spillout_right << "  " << E_tot << "  " << mu << "  "
+            << spillout_left << "  " << spillout_right 
+            << "  " << E_tot << "  " << mu << "  "
             << n_bande << "  " << iter << endl;
         
         // Output autovalori (primi 10)
