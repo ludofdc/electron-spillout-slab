@@ -6,9 +6,6 @@
  * - Autovalori (primi N livelli)
  * - Energia totale e componenti
  * - Spillout fraction
- * - Dipolo elettrico
- * - Potenziale chimico mu
- * - Work function W = -mu
  */
 
 #include <iostream>
