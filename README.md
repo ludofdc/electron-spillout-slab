@@ -6,6 +6,8 @@ C++ codes developed for my thesis work on the simulation of electron spill-out f
 
 The repository includes the core solvers (C++) and example input files. Post-processing and plotting (Python) can be added under `analysis/` as the project evolves.
 
+The full work can be found here: https://materia.fisica.unimi.it/manini/theses/fecia_di_cossato.pdf
+
 ---
 
 ### Repository structure
