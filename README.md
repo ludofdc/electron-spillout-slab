@@ -21,6 +21,22 @@ The full work can be found here: https://materia.fisica.unimi.it/manini/theses/f
 
 ---
 
+### Sample results
+
+**Spillout fraction vs surface charge density**
+
+![Spillout vs sigma](docs/figures/spillout_vs_sigma_E0.0001.png)
+
+**Electron density with Friedel oscillations**
+
+![Friedel oscillations](docs/figures/friedel.png)
+
+**Kohn–Sham band structure**
+
+![Band structure](docs/figures/band_structure_kx.png)
+
+---
+
 ### Dependencies
 - **C++ compiler**: `g++`
 - **KS model**: links against **LAPACK/BLAS**
