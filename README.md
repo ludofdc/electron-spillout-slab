@@ -4,7 +4,7 @@ C++ codes developed for my thesis work on the simulation of electron spill-out f
 - **Thomas–Fermi (TF)**
 - **Kohn–Sham (KS)**
 
-The repository includes the core solvers (C++) and example input files. Post-processing and plotting (Python) can be added under `analysis/` as the project evolves.
+The repository includes the core solvers (C++), example input files, and Python post-processing scripts for analysis and plotting.
 
 The full work can be found here: https://materia.fisica.unimi.it/manini/theses/fecia_di_cossato.pdf
 
@@ -14,6 +14,9 @@ The full work can be found here: https://materia.fisica.unimi.it/manini/theses/f
 - `src/tf/` — Thomas–Fermi model (C++)
 - `src/ks/` — Kohn–Sham model (C++)
 - `inputs/` — example input files for both models
+- `analysis/` — Python plotting scripts
+  - `analysis/tf/` — Thomas–Fermi post-processing
+  - `analysis/ks/` — Kohn–Sham post-processing
 - `bin/` — build artifacts (created by `make`, not versioned)
 
 ---
@@ -23,6 +26,7 @@ The full work can be found here: https://materia.fisica.unimi.it/manini/theses/f
 - **KS model**: links against **LAPACK/BLAS**
   - macOS: uses `Accelerate`
   - Linux: uses `-llapack -lblas`
+- **Python 3** with `numpy` and `matplotlib` (for analysis scripts)
 
 ---
 
@@ -32,4 +36,4 @@ From the repository root:
 ```bash
 make clean
 make
->>>>>>> 2774073 (Add README)
+```
