@@ -8,6 +8,8 @@ The repository includes the core solvers (C++), example input files, and Python 
 
 The full work can be found here: https://materia.fisica.unimi.it/manini/theses/fecia_di_cossato.pdf
 
+English translation (AI-assisted): [docs/thesis_english.pdf](docs/thesis_english.pdf)
+
 ---
 
 ### Repository structure
